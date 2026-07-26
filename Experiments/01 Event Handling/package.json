@@ -1,0 +1,10 @@
+{
+  "name": "event-handling-experiments",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "greet": "node custom-emitter.js",
+    "dom": "node dom-events.js",
+    "loop": "node event-loop.js"
+  }
+}
