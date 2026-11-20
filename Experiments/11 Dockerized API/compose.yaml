@@ -1,0 +1,21 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - student-data:/data/db
+
+  api:
+    build:
+      context: ../09 Student CRUD
+      dockerfile: Dockerfile
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/studentDB
+      PORT: "5000"
+    ports:
+      - "5000:5000"
+    depends_on:
+      - mongo
+
+volumes:
+  student-data:
