@@ -1,0 +1,19 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - student-management-data:/data/db
+
+  app:
+    build: .
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/workshop_student_management
+      PORT: "5000"
+    ports:
+      - "5000:5000"
+    depends_on:
+      - mongo
+
+volumes:
+  student-management-data:
